@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+           http://www.springframework.org/schema/beans 
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context 
+           http://www.springframework.org/schema/context/spring-context.xsd">
+
+
+	<context:annotation-config />
+
+	<context:component-scan
+		base-package="com.example.myapp" />
+
+	<bean id="player1" class="com.deloitte.beans.Player">
+		<property name="playerId" value="1011" />
+		<property name="playerName" value="ABD" />
+		<property name="country" value="SA" />
+	</bean>
+	
+	<bean id="player2" class="com.deloitte.beans.Player">
+		<property name="playerId" value="2022" />
+		<property name="playerName" value="siraj" />
+		<property name="country" value="India" />
+	</bean>
+	
+	<bean id="player3" class="com.deloitte.beans.Player">
+		<property name="playerId" value="3033" />
+		<property name="playerName" value="virat" />
+		<property name="country" value="India" />
+	</bean>
+
+	<bean class="com.deloitte.beans.Team">
+		<property name="teamId" value="1056" />
+		<property name="teamName" value="RCB" />
+		<property name="homeGround" value="Bangalore" />
+		<property name="players">
+		<list>
+		<ref bean="player1"/>
+		<ref bean="player2"/>
+		<ref bean="player3"/>
+		</list>
+		</property>
+	</bean>
+</beans>

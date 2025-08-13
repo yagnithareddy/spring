@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+           http://www.springframework.org/schema/beans 
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context 
+           http://www.springframework.org/schema/context/spring-context.xsd">
+
+
+
+	<bean id="user1" class="com.deloitte.beans.User">
+		<property name="userId" value="111" />
+		<property name="username" value="yagnitha" />
+	</bean>
+
+	<bean id="user2" class="com.deloitte.beans.User">
+		<property name="userId" value="222" />
+		<property name="username" value="nishanth" />
+	</bean>
+
+	<bean id="user3" class="com.deloitte.beans.User">
+		<property name="userId" value="333" />
+		<property name="username" value="anitha" />
+	</bean>
+
+	<bean id="answer1" class="com.deloitte.beans.Answer">
+		<property name="answerId" value="1111" />
+		<property name="answer" value="java is OOP" />
+	</bean>
+
+	<bean id="answer2" class="com.deloitte.beans.Answer">
+		<property name="answerId" value="2222" />
+		<property name="answer" value="java is secure" />
+	</bean>
+
+	<bean id="answer3" class="com.deloitte.beans.Answer">
+		<property name="answerId" value="3333" />
+		<property name="answer" value="java is robust" />
+	</bean>
+
+	<bean class="com.deloitte.beans.Question">
+		<property name="id" value="1" />
+		<property name="name" value="Why to use Java?" />
+		<property name="details">
+			<map>
+				<entry key-ref="user1" value-ref="answer1" />
+				<entry key-ref="user2" value-ref="answer2" />
+				<entry key-ref="user3" value-ref="answer3" />
+			</map>
+		</property>
+	</bean>
+
+</beans>
